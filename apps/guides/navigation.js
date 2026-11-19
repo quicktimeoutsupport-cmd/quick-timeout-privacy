@@ -1,5 +1,7 @@
 // Carry only explicit supported campaign parameters through local guide navigation.
 const query = new URLSearchParams(location.search);
+// Discovery cohorts are carried by the stricter app-page-only navigation helper.
+if (!['discover_20261113','discover_20261120'].includes(query.get('campaign')))
 document.querySelectorAll('a[href]').forEach(a => {
  const url = new URL(a.href);
  if (url.origin !== location.origin) return;

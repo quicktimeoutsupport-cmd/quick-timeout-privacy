@@ -36,7 +36,7 @@ for app in APPS:
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(copy)}"><meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{BASE}icons/{icon}"><meta property="og:image:alt" content="{e(name)}">
 <meta name="twitter:card" content="summary"><meta name="theme-color" content="#f7f7f2">
-<link rel="stylesheet" href="download.css"><script defer src="attribution.js"></script></head>
+<link rel="stylesheet" href="download.css"><script defer src="attribution.js?v=20261120"></script><script defer src="../discovery-navigation.js?v=20261120"></script></head>
 <body data-app="{app['code']}" data-platform="{platform}" data-store-id="{storeid}">
 <header><a class="brand" href="../?lang={lang}">Bonney Apps</a><a id="language" href="{app['slug']}-{platform}-{other}.html" lang="{other}" hreflang="{other}">{'English' if lang=='ko' else '한국어'}</a></header>
 <main><div class="identity"><img src="../icons/{icon}" width="64" height="64" alt=""><div><p class="name">{e(name)}</p><p class="platform">{platformlabel}</p></div></div>

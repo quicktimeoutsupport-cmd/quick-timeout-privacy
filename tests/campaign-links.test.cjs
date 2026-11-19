@@ -178,6 +178,6 @@ for(const lang of ['ko','en']) {
  assert.ok(html.includes('https://play.google.com/store/apps/details?id=com.readmori.readmori'));
  assert.ok(html.includes(`https://apps.apple.com/${lang==='ko'?'kr':'us'}/app/id6821009705`));
  assert.ok(!/정식 출시 준비|심사 대기|비공개 테스트|Preparing for (public )?release|waiting for review|closed testing/.test(html));
- assert.ok(html.includes('../campaign-links.js?v=20261103'));
+ assert.ok(html.includes('../campaign-links.js?v=20261120'));
 }
 console.log('PASS: Readmori KO/EN guides have current availability and both exact store destinations');

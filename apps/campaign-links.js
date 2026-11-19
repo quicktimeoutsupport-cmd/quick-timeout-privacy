@@ -1,6 +1,8 @@
 // Explicit campaign links only. No cookies, visitor IDs or referrer inference.
 (() => {
   const params = new URLSearchParams(location.search);
+  // Dedicated validated navigation handles discovery cohorts after legacy scripts.
+  if (["discover_20261113","discover_20261120"].includes(params.get("campaign"))) return;
   // Explicit new-channel cohort. Only tag existing, verified store destinations;
   // this does not create links for an unreleased platform or collect visitors.
   if (params.get('campaign') === 'focus_20261110') {
