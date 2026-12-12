@@ -87,7 +87,7 @@ for app in APPS:
 <link rel="stylesheet" href="download.css"><script defer src="attribution.js?v=20261120"></script><script defer src="../discovery-navigation.js?v=20261120"></script></head>
 <body data-app="{app['code']}" data-platform="{platform}" data-store-id="{storeid}">
 <header><a class="brand" href="../?lang={lang}">Bonney Apps</a><a id="language" href="{app['slug']}-{platform}-{other}.html" lang="{other}" hreflang="{other}">{'English' if lang=='ko' else '한국어'}</a></header>
-<main><div class="identity"><img src="../icons/{icon}" width="64" height="64" alt=""><div><p class="name">{e(name)}</p><p class="platform">{platformlabel}</p></div></div>
+<main><div class="identity"><img src="../icons/mobile/{icon}" width="64" height="64" alt=""><div><p class="name">{e(name)}</p><p class="platform">{platformlabel}</p></div></div>
 <h1>{e(headline)}</h1><p class="intro">{e(copy)}</p>
 <a id="download" class="cta" href="{e(store)}">{cta}<span aria-hidden="true"> ↗</span></a>
 <p class="price">{'무료 · 앱 내 광고 포함' if lang=='ko' else 'Free · Contains ads'}</p>
