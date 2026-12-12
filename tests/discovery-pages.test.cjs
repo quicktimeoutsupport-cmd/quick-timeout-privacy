@@ -71,3 +71,16 @@ for (const page of manifest) {
     assert.equal(href, undefined, 'Single-platform apps have only one store');
   }
 }
+
+for (const page of JSON.parse(fs.readFileSync('apps/download/manifest.json'))) {
+  const html = fs.readFileSync(page.path, 'utf8');
+  const large = page.code === 'lt' || (page.code === 'qt' && page.platform === 'ios');
+  const card = html.match(/name="twitter:card" content="([^"]+)"/)[1];
+  assert.equal(card, large ? 'summary_large_image' : 'summary');
+  if (large) {
+    const file = page.path.split('/').pop().replace('.html', '.jpg');
+    const url = new URL('previews/' + file, page.url);
+    assert.ok(html.includes('property="og:image" content="' + url.href + '"'));
+    assert.ok(fs.statSync('apps/download/previews/' + file).size > 0);
+  }
+}

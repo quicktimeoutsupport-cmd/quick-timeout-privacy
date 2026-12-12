@@ -74,6 +74,10 @@ for app in APPS:
    features = FEATURES[app['code']]
    feature = features.get(platform, features.get('both'))[i]
    title = f'{name} · {feature} ({platformlabel})'
+   large_card = app['code'] == 'lt' or (app['code'] == 'qt' and platform == 'ios')
+   preview_url = BASE + ('download/previews/' + slug.replace('.html', '.jpg') if large_card else 'icons/' + icon)
+   preview_alt = f'{name} · {feature} ({platformlabel})' if large_card else name
+   preview_size = '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' if large_card else ''
    html=f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(copy)}">
@@ -82,8 +86,8 @@ for app in APPS:
 <link rel="alternate" hreflang="en" href="{BASE}download/{app['slug']}-{platform}-en.html">
 <meta property="og:type" content="website"><meta property="og:locale" content="{'ko_KR' if lang=='ko' else 'en_US'}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(copy)}"><meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{BASE}icons/{icon}"><meta property="og:image:alt" content="{e(name)}">
-<meta name="twitter:card" content="summary"><meta name="theme-color" content="#f7f7f2">
+<meta property="og:image" content="{preview_url}"><meta property="og:image:alt" content="{e(preview_alt)}">{preview_size}
+<meta name="twitter:card" content="{'summary_large_image' if large_card else 'summary'}"><meta name="theme-color" content="#f7f7f2">
 <link rel="stylesheet" href="download.css"><script defer src="attribution.js?v=20261120"></script><script defer src="../discovery-navigation.js?v=20261120"></script></head>
 <body data-app="{app['code']}" data-platform="{platform}" data-store-id="{storeid}">
 <header><a class="brand" href="../?lang={lang}">Bonney Apps</a><a id="language" href="{app['slug']}-{platform}-{other}.html" lang="{other}" hreflang="{other}">{'English' if lang=='ko' else '한국어'}</a></header>
