@@ -52,3 +52,22 @@ console.log(`PASS: 20 static language/platform pages; ${tokens.size} unique sour
 const sitemap=fs.readFileSync('sitemap.xml','utf8');
 for(const page of manifest) assert.equal(sitemap.split(`<loc>${page.url}</loc>`).length-1,1,'New page present exactly once in sitemap');
 console.log('PASS: all new canonical pages in sitemap');
+
+const pageTitles = new Set();
+for (const page of manifest) {
+  const html = fs.readFileSync(page.path, 'utf8');
+  const title = html.match(/<title>(.*?)<\/title>/)[1];
+  assert.ok(!pageTitles.has(title), 'Each localized platform has a distinct title');
+  pageTitles.add(title);
+  const alternate = manifest.find(other =>
+    other.code === page.code && other.lang === page.lang && other.platform !== page.platform
+  );
+  const href = html.match(/class="other-store" href="([^"]+)"/)?.[1];
+  if (alternate) {
+    const otherHTML = fs.readFileSync(alternate.path, 'utf8');
+    const expected = otherHTML.match(/id="download" class="cta" href="([^"]+)"/)[1];
+    assert.equal(href, expected, 'Alternate store matches same app and language');
+  } else {
+    assert.equal(href, undefined, 'Single-platform apps have only one store');
+  }
+}
