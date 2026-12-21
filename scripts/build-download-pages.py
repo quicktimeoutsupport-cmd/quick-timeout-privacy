@@ -117,7 +117,7 @@ for sitemap in [Path('sitemap.xml'),Path('apps/guides/sitemap.xml')]:
   if guideurl in existing:
    node=existing[guideurl]; modified=node.find('{'+ns+'}lastmod')
    if modified is None: modified=ET.SubElement(node,'{'+ns+'}lastmod')
-   modified.text='2026-11-13'
+   modified.text=max(modified.text or '', '2026-11-13')
  if sitemap==Path('sitemap.xml'):
   for page in manifest:
    node = existing.get(page['url'])
