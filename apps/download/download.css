@@ -16,3 +16,19 @@
   margin: 24px auto 0;
   border-radius: 12px;
 }
+
+/* Keep the store action and ad disclosure together on short mobile screens. */
+@media (max-width: 600px) {
+  header { padding-block: 6px; }
+  main { padding-top: 12px; }
+  .identity { gap: 12px; }
+  .identity img { width: 52px; height: 52px; border-radius: 13px; }
+  h1 { margin: 20px 0 10px; letter-spacing: -.035em; }
+  .intro { font-size: 16px; line-height: 1.5; margin: 0 0 18px; }
+  .cta { gap: 8px; padding: 14px 16px; font-size: 16px; }
+  .price { margin-top: 9px; }
+}
+@media (max-width: 360px) {
+  h1 { margin-top: 14px; font-size: 26px; }
+  .cta { font-size: 15px; }
+}
