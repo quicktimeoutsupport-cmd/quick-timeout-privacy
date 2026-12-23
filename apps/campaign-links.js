@@ -195,7 +195,14 @@
       }).toString());
     } else if (link.dataset.store === 'ios') {
       // Provider token verified in ASC Quick Timeout campaign generator on 2026-10-17.
-      if (source === 'direct') { for (const key of ['pt', 'ct', 'mt']) target.searchParams.delete(key); }
+      if (source === 'direct') {
+        // Keep the two guide-specific store links. Explicit campaigns still take priority.
+        const guide = /^web_qti_(ko|en)_screen_261224$/.test(target.searchParams.get('ct'));
+        if (guide && app === 'quick_timeout' && target.origin === 'https://apps.apple.com' &&
+            ['/kr/app/id6809292356','/us/app/id6809292356'].includes(target.pathname) && target.searchParams.get('pt') === '129336484' &&
+            target.searchParams.get('mt') === '8') return;
+        for (const key of ['pt', 'ct', 'mt']) target.searchParams.delete(key);
+      }
       else {
         const iosCampaign = explicitCampaign ? `${source === 'youtube' ? 'yt' : 'ig'}_${explicitCampaign}` : campaign.length <= 30 ? campaign : campaign.replace(/^youtube_/, 'yt_').replace(/^instagram_/, 'ig_');
         target.searchParams.set('pt', '129336484');
