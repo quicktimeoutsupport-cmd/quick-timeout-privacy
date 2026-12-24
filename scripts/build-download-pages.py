@@ -34,6 +34,20 @@ def store_url(platform, store_id, language):
     return f'https://apps.apple.com/{country}/app/id{store_id}'
 
 
+def reading_example(lang):
+    title, detail, alt = {
+        'ko': ('42쪽에서 한 문장만 남기기',
+               '촬영한 문장에서 기억하고 싶은 한 줄을 고르세요. 페이지 번호와 내 생각을 적어 두면 나중에 왜 그 문장을 골랐는지도 떠올릴 수 있어요.',
+               '리드모리에서 42쪽의 한 문장을 선택하고 내 메모를 적은 화면'),
+        'en': ('Save one line from page 42',
+               'Pick a sentence from the page you photographed. Add the page number and a note about why you chose it.',
+               'Readmori with one sentence selected on page 42 and a personal note below'),
+    }[lang]
+    return (f'<section class="note"><h2>{title}</h2><p>{detail}</p>'
+            f'<img class="screen" src="images/readmori-ios-{lang}.png" width="1320" height="2868" '
+            f'alt="{alt}" loading="lazy" decoding="async"></section>')
+
+
 def screenshot(code, platform, lang):
     if code == 'lt':
         src = f'images/lumo-tilt-{platform}-{lang}.jpg'
@@ -95,7 +109,7 @@ for app in APPS:
 <h1>{e(headline)}</h1><p class="intro">{e(copy)}</p>
 <a id="download" class="cta" href="{e(store)}">{cta}<span aria-hidden="true"> ↗</span></a>
 <p class="price">{'무료 · 앱 내 광고 포함' if lang=='ko' else 'Free · Contains ads'}</p>
-{alternate_store}
+{alternate_store}{reading_example(lang) if app['code'] == 'rm' and platform == 'ios' else ''}
 <section class="note"><h2>{'시작하기 전에' if lang=='ko' else 'Before you start'}</h2><p>{e(limit)}</p><a href="../guides/{guide}-{lang}.html">{'사용 방법 보기' if lang=='ko' else 'Read the guide'} <span aria-hidden="true">→</span></a></section>
 {screenshot(app['code'], platform, lang)}
 </main><footer><a href="https://quicktimeoutsupport-cmd.github.io/{app['privacy']}">{'개인정보처리방침' if lang=='ko' else 'Privacy policy'}</a><a href="mailto:quicktimeout.support@gmail.com">{'문의' if lang=='ko' else 'Contact'}</a></footer>
@@ -127,5 +141,5 @@ for sitemap in [Path('sitemap.xml'),Path('apps/guides/sitemap.xml')]:
    modified = node.find('{'+ns+'}lastmod')
    if modified is None:
     modified = ET.SubElement(node, '{'+ns+'}lastmod')
-   modified.text = max(modified.text or '', '2026-12-12')
+   modified.text = max(modified.text or '', '2026-12-25' if page['code']=='rm' and page['platform']=='ios' else '2026-12-12')
  ET.indent(tree,space='  ');tree.write(sitemap,encoding='utf-8',xml_declaration=True)
