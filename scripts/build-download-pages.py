@@ -92,9 +92,11 @@ for app in APPS:
    preview_url = BASE + ('download/previews/' + slug.replace('.html', '.jpg') if large_card else 'icons/' + icon)
    preview_alt = f'{name} · {feature} ({platformlabel})' if large_card else name
    preview_size = '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' if large_card else ''
+   # Safari chooses whether to display the native banner. Keep normal store links.
+   banner = f'<meta name="apple-itunes-app" content="app-id={storeid}">\n' if platform == 'ios' else ''
    html=f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title><meta name="description" content="{e(copy)}">
+{banner}<title>{e(title)}</title><meta name="description" content="{e(copy)}">
 <link rel="canonical" href="{canonical}">
 <link rel="alternate" hreflang="ko" href="{BASE}download/{app['slug']}-{platform}-ko.html">
 <link rel="alternate" hreflang="en" href="{BASE}download/{app['slug']}-{platform}-en.html">
