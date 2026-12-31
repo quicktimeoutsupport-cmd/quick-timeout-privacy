@@ -18,4 +18,4 @@ for (const dir of ['download','guides']) {
     counts[dir]++;
   }
 }
-assert.deepEqual(counts, {download:8, guides:18});
+assert.deepEqual(counts, {download:8, guides:20});

@@ -1,0 +1,32 @@
+:root{color-scheme:light;--ink:#172c35;--muted:#4e6269;--stone:#f5f3eb;--accent:#006659}
+*{box-sizing:border-box}
+body{margin:auto;background:var(--stone);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,Arial,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:4px}
+a:focus-visible{outline:3px solid #de6712;outline-offset:4px}
+header,main,footer{max-width:1072px;margin:auto;padding:24px 36px}
+header,header a,nav{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;border-bottom:1px solid #d5d9ce}
+header a{text-decoration:none;color:var(--ink);font-weight:740}
+header img{border-radius:9px}
+#language{font-size:15px;text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:42px;padding:54px 0 24px}
+h1,h2{margin:0;font-size:clamp(33px,4.5vw,56px);line-height:1.12;letter-spacing:-.042em}
+h2{font-size:34px}
+.hero p{font-size:20px;margin:22px 0 28px;color:var(--muted)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.get{background:var(--ink);color:white;text-decoration:none;font-size:21px;border-radius:16px;padding:14px 20px;font-weight:730;line-height:1.45}
+.get:first-child{background:var(--accent)}
+.get:hover{background:#314d57}
+small{font-weight:500;display:block;font-size:14px}
+.hero .price,figcaption,footer{font-size:14px;color:var(--muted);margin:10px 0;text-align:center}
+.shelf{width:100%}
+nav{flex-wrap:wrap;font-size:16px;padding:16px 0}
+section{background:white;border-radius:24px;display:grid;grid-template-columns:1fr 300px;gap:44px;margin:20px 0;padding:40px;scroll-margin-top:12px}
+ol{padding-left:24px}li{padding:4px 0 14px 4px}
+li::marker,.inline{font-weight:bold;color:var(--accent)}
+figure{margin:0}figure div{overflow:hidden;border:1px solid #dce1e7;border-radius:20px;aspect-ratio:1/1.75}
+figure img{width:100%;display:block}
+#ios figure div{aspect-ratio:1/1.05}
+footer{margin:0 auto 32px}
+@media(max-width:800px){header,main,footer{padding:16px 20px}.hero,section{grid-template-columns:1fr;gap:18px}.hero{padding:18px 0 4px}.shelf{display:none}section{padding:25px}figure{max-width:320px;width:100%;margin:auto}.hero p{margin:15px 0 20px;font-size:17px}h1{font-size:clamp(28px,7.9vw,44px)}.get{font-size:clamp(16px,4vw,20px);padding:12px 10px}nav{font-size:14px;gap:6px}small{font-size:13px}h2{font-size:27px}}
+@media(max-width:355px){header,main,footer{padding:12px}.actions{gap:6px}.get{font-size:15px}section{padding:18px}}
