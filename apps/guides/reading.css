@@ -1,0 +1,16 @@
+.article {max-width: 900px}
+.reading {display:grid;grid-template-columns: minmax(0,1fr) 224px;gap: 48px;align-items: center}
+.reading h1 {margin-bottom: 18px;text-wrap:balance}
+.reading .lead {line-height:1.6;margin-bottom:12px}
+.reading figure {margin:0;text-align:center}
+.reading .screen {display:block;width:100%;height:auto;border-radius:20px}
+.reading figcaption {font-size:14px;line-height:1.45;color:var(--muted)}
+.reading .small {margin-bottom:4px}
+:lang(ko) .article {word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:720px){
+  .reading {grid-template-columns:1fr;gap:4px}
+  .reading figure {max-width:226px;margin:auto}
+  .reading .other-device {margin-bottom:8px}
+  header {padding:14px 16px;gap:10px;font-size:14px;flex-wrap:wrap}
+  main {padding-top:20px}
+}
