@@ -1,0 +1,17 @@
+.choice,article{display:grid;grid-template-columns:1fr 260px;align-items:center;gap:38px}
+.choice p{font-size:15px}
+.other{display:inline-block;padding:14px 0;margin-bottom:6px}
+article img{margin:0 auto}
+article p{margin:10px 0 26px}
+article small{display:block;padding:14px;border-left:4px solid #d65d2d;background:#fff7e7}
+@media(max-width:720px){
+  .choice,article{grid-template-columns:1fr;gap:10px}
+  .choice p{font-size:14px}
+  .intro img{top:46px}
+  article{gap:24px}
+  .install{padding:14px 18px}
+}
+@media(max-width:380px){
+  h1{width:100%;font-size:25px}
+  .intro img{display:none}
+}
