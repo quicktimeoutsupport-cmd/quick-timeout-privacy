@@ -1,0 +1,30 @@
+:root{--ink:#14223e;--muted:#435370;--accent:#2448a1}
+body{background:#f7f9ff}
+header,main,footer{max-width:940px}
+header{padding-block:10px}
+main{display:grid;gap:12px 48px;grid-template-columns:1.3fr 1fr;align-items:center;padding-top:20px}
+h1{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.04em;line-height:1.14;margin:22px 0 14px;text-wrap:balance}
+.intro{margin:0 0 22px;line-height:1.55}
+.cta{background:#2549b9}
+.cta:hover{background:#173888}
+.price{margin:10px 0 20px}
+.other-store{margin:-16px 0 0}
+figure{margin:0;background:#e1e9ff;border-radius:26px;padding:22px 12px 0}
+figcaption{text-align:center;font-size:14px;line-height:1.4;font-weight:650;margin-bottom:16px;word-break:keep-all}
+.preview{overflow:hidden;max-width:268px;margin:auto;border-radius:24px 24px 0 0;box-shadow:0 8px 28px #1e397d21;aspect-ratio:1/1.74}
+[data-platform="ios"] .preview{aspect-ratio:1/1.18}
+.screen{width:100%;margin:0;border-radius:0}
+.note{grid-column:1/-1;margin-top:12px;border-color:#d4dcf4}
+.note p{max-width:78ch;margin-bottom:4px}
+.note a{margin-right:24px}
+@media(max-width:750px){
+ main,header,footer{max-width:520px}
+ main{display:block;padding-top:6px}
+ header{padding-block:3px}
+ .identity img{width:44px;height:44px;border-radius:12px}
+ h1{margin:16px 0 10px;font-size:clamp(26px,7vw,34px)}
+ .intro{font-size:16px;margin-bottom:16px}
+ figure{margin-top:14px;padding-top:16px}
+ figcaption{margin-bottom:12px}
+ .note{margin-top:18px}
+}
