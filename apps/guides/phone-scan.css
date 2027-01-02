@@ -1,0 +1,29 @@
+.phone-scan { display:none }
+@media screen and (min-width:960px) and (pointer:fine), print {
+  .scan-options {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 236px;
+    gap:16px;
+    align-items:center;
+    margin-top:12px;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  .scan-options .other-device { margin:12px 0 }
+  .scan-options .install { text-align:center; margin-top:0 }
+  .phone-scan {
+    display:grid;
+    justify-items:center;
+    background:white;
+    color:#171126;
+    border-radius:16px;
+    padding:8px 10px 12px;
+    line-height:1.3;
+    font-size:16px;
+    break-inside:avoid;
+  }
+  .phone-scan img { display:block; width:216px; height:216px; image-rendering:pixelated }
+  .article { padding-top:24px }
+  .article h1 { margin-bottom:16px }
+  .article .answer { margin-bottom:12px }
+}
